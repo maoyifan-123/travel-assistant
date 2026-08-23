@@ -1,4 +1,4 @@
-﻿# 🧳 智游浙江 · AI 旅游行程规划助手
+# 🧳 智游浙江 · AI 旅游行程规划助手
 
 基于 **LangChain + Streamlit + 通义千问（DashScope）** 构建的浙江旅游智能助手，支持**攻略问答**与**多日行程规划**两大能力。项目复用了原「扫地机器人智能客服」的整套 RAG + ReAct Agent 架构，替换为旅游业务场景。
 
@@ -67,24 +67,36 @@ AI旅游助手/
 └── samples/                # 示例输出
 ```
 
-## 快速开始
+## 快速开始（给新用户）
 
-1. 确认 `.env` 中已配置 `DASHSCOPE_API_KEY`（阿里云百炼，用于通义千问与向量模型）；
-2. 安装依赖（项目使用 uv 管理，`D:\my_project` 根目录下）：
+1. 克隆仓库并进入目录：
 
-   ```powershell
-   cd D:\my_project
+   ```bash
+   git clone https://github.com/maoyifan-123/travle-assistant.git
+   cd travle-assistant
+   ```
+
+2. 安装依赖（需要 Python 3.12 和 [uv](https://docs.astral.sh/uv/)）：
+
+   ```bash
    uv sync
    ```
 
-3. 启动应用：
+3. 配置密钥：复制 `.env.example` 为 `.env`，填入阿里云百炼（DashScope）的 `DASHSCOPE_API_KEY`。
 
-   ```powershell
-   cd D:\my_project\AI旅游助手
-   & D:\my_project\.venv\Scripts\python.exe -m streamlit run app.py
+4. 首次运行前重建 FAISS 向量索引（索引文件不提交到仓库）：
+
+   ```bash
+   uv run python -c "import sys; sys.path.insert(0,'.'); from rag.vector_store import VectorStoreService; VectorStoreService().load_document()"
    ```
 
-4. 浏览器打开 Streamlit 页面，直接在输入框描述需求（如"帮我规划杭州3日游"）即可体验。
+5. 启动应用：
+
+   ```bash
+   uv run streamlit run app.py
+   ```
+
+6. 浏览器打开 Streamlit 页面，在输入框描述需求（如"帮我规划杭州3日游"）即可体验。
 
 ## 支持的城市
 
