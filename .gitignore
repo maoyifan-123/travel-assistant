@@ -1,0 +1,50 @@
+# ========== 密钥与敏感信息（禁止提交） ==========
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets.*
+credentials.*
+*.secret
+*_api_key.txt
+
+# ========== Python 缓存 / 虚拟环境 / 构建产物 ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+venv.bak/
+
+# ========== 运行时生成的数据 / 日志 / 索引 ==========
+logs/
+faiss_index/
+md5_text
+md5_text_faiss
+
+# ========== IDE / 编辑器 ==========
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ========== 操作系统 ==========
+.DS_Store
+Thumbs.db
+Desktop.ini
