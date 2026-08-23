@@ -1,0 +1,26 @@
+2026-08-21 18:01:34,206 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有1条消息
+2026-08-21 18:01:34,207 - agent - DEBUG - [middleware.py:42] - [log_before_model]HumanMessage | 你好
+2026-08-21 18:02:04,223 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有1条消息
+2026-08-21 18:02:04,224 - agent - DEBUG - [middleware.py:42] - [log_before_model]HumanMessage | 请问电脑打不开怎么办
+2026-08-21 18:22:20,538 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有1条消息
+2026-08-21 18:22:20,539 - agent - DEBUG - [middleware.py:42] - [log_before_model]HumanMessage | 帮我规划宁波三日游
+2026-08-21 18:22:24,964 - agent - INFO - [middleware.py:22] - [tool monitor]执行工具：get_current_month
+2026-08-21 18:22:24,965 - agent - INFO - [middleware.py:23] - [tool monitor]传入参数：{}
+2026-08-21 18:22:24,967 - agent - INFO - [middleware.py:27] - [tool monitor]工具：get_current_month调用成功
+2026-08-21 18:22:24,970 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有3条消息
+2026-08-21 18:22:24,970 - agent - DEBUG - [middleware.py:42] - [log_before_model]ToolMessage | 2026-08
+2026-08-21 18:22:27,660 - agent - INFO - [middleware.py:22] - [tool monitor]执行工具：fetch_attractions
+2026-08-21 18:22:27,660 - agent - INFO - [middleware.py:23] - [tool monitor]传入参数：{'city': '宁波'}
+2026-08-21 18:22:27,666 - agent - INFO - [middleware.py:27] - [tool monitor]工具：fetch_attractions调用成功
+2026-08-21 18:22:27,669 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有5条消息
+2026-08-21 18:22:27,670 - agent - DEBUG - [middleware.py:42] - [log_before_model]ToolMessage | [{'景点': '天一阁', '评分': '4.6', '门票(元)': '30', '建议游玩时长(小时)': '2', '最佳季节': '全年', '特色/交通': '中国现存最古老私家藏书楼'}, {'景点': '老外滩', '评分': '4.5', '门票(元)': '免费', '建议游玩时长(小时)': '2', '最佳季节': '全年', '特色/交通': '百年开埠码头，江边夜景'}, {'景点': '东钱湖', '评分': '4.6', '门票(元)': '免费', '建议游玩时长(小时)': '4-6', '最佳季节': '春/秋', '特色/交通': '骑行、乘船、韩岭老街'}, {'景点': '溪口雪窦山', '评分': '4.6', '门票(元)': '230', '建议游玩时长(小时)': '6-8', '最佳季节': '春/秋', '特色/交通': '蒋氏故里+雪窦山千丈岩瀑布'}, {'景点': '象山影视城', '评分': '4.5', '门票(元)': '150', '建议游玩时长(小时)': '4-5', '最佳季节': '全年', '特色/交通': '热门影视剧取景地，可穿古装'}]
+2026-08-21 18:22:29,415 - agent - INFO - [middleware.py:22] - [tool monitor]执行工具：fetch_hotels
+2026-08-21 18:22:29,415 - agent - INFO - [middleware.py:23] - [tool monitor]传入参数：{'city': '宁波'}
+2026-08-21 18:22:29,420 - agent - INFO - [middleware.py:27] - [tool monitor]工具：fetch_hotels调用成功
+2026-08-21 18:22:29,423 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有7条消息
+2026-08-21 18:22:29,424 - agent - DEBUG - [middleware.py:42] - [log_before_model]ToolMessage | [{'酒店': '天一广场商圈', '价格区间(元/晚)': '250-500', '评分': '4.6', '特点': '市中心，购物餐饮方便'}, {'酒店': '老外滩江景酒店', '价格区间(元/晚)': '300-600', '评分': '4.6', '特点': '江景夜景，浪漫体验'}, {'酒店': '东钱湖度假酒店', '价格区间(元/晚)': '400-800', '评分': '4.7', '特点': '湖景度假，适合休闲'}]
+2026-08-21 18:22:31,687 - agent - INFO - [middleware.py:22] - [tool monitor]执行工具：fill_context_for_itinerary
+2026-08-21 18:22:31,688 - agent - INFO - [middleware.py:23] - [tool monitor]传入参数：{}
+2026-08-21 18:22:31,689 - agent - INFO - [middleware.py:27] - [tool monitor]工具：fill_context_for_itinerary调用成功
+2026-08-21 18:22:31,692 - agent - INFO - [middleware.py:41] - [log_before_model]即将调用模型，带有9条消息
+2026-08-21 18:22:31,693 - agent - DEBUG - [middleware.py:42] - [log_before_model]ToolMessage | fill_context_for_itinerary已调用

@@ -1,0 +1,110 @@
+﻿# 🧳 智游浙江 · AI 旅游行程规划助手
+
+基于 **LangChain + Streamlit + 通义千问（DashScope）** 构建的浙江旅游智能助手，支持**攻略问答**与**多日行程规划**两大能力。项目复用了原「扫地机器人智能客服」的整套 RAG + ReAct Agent 架构，替换为旅游业务场景。
+
+## 功能特性
+
+- 📖 **攻略问答**：基于 FAISS 向量知识库（8 个浙江城市攻略），回答景点、美食、交通、季节、注意事项等专业问题
+- 🗺️ **行程规划**：用户提出"帮我规划杭州3日游"，Agent 自动编排工具调用（查景点/酒店/月份），动态切换提示词，生成结构化 Markdown 行程单（含行程总览、每日安排、交通、住宿、美食、预算、注意事项）
+- 🛠️ **工具调用中间件**：`wrap_tool_call` 监控日志、`before_model` 模型调用日志、`dynamic_prompt` 按场景动态切换提示词
+- 🧹 **知识库增量管理**：文件 MD5 去重，新增/修改文档后自动增量入库
+- 💬 **Streamlit 界面**：简洁对话式界面，直接在输入框描述城市/天数/人数等需求即可，中间思考过程折叠展示
+
+## 技术架构
+
+```
+用户输入
+   │
+   ▼
+Streamlit 界面 (app.py)
+   │
+   ▼
+ReactAgent (agent/react_agent.py) —— ReAct 思考循环
+   │
+   ├── 工具 (agent/tools/agent_tools.py)
+   │     ├── search_attraction     → RAG 知识库检索（rag/）
+   │     ├── fetch_attractions     → 景点数据（data/external/attractions.csv）
+   │     ├── fetch_hotels          → 酒店数据（data/external/hotels.csv）
+         │     ├── get_current_month     → 当前月份（真实系统日期）
+   │     └── fill_context_for_itinerary → 注入行程场景上下文
+   │
+   ├── 中间件 (agent/tools/middleware.py)
+   │     ├── monitor_tool          → 工具调用监控日志
+   │     ├── log_before_model      → 调模型前日志
+   │     └── itinerary_prompt_switch → 行程场景动态切换提示词
+   │
+   └── 模型 (model/factory.py)
+         ├── ChatTongyi（qwen3-max）对话模型
+         └── DashScopeEmbeddings（text-embedding-v4）向量模型
+
+RAG 链路 (rag/)
+   ├── vector_store.py —— FAISS 向量库构建/加载/增量更新
+   └── rag_service.py  —— 检索 + 提示词 + 模型 总结链路
+```
+
+## 目录结构
+
+```
+AI旅游助手/
+├── app.py                  # Streamlit 主界面
+├── agent/
+│   ├── react_agent.py      # ReAct Agent 封装
+│   └── tools/
+│       ├── agent_tools.py  # 7 个业务工具
+│       └── middleware.py   # 中间件（监控/日志/提示词切换）
+├── rag/
+│   ├── vector_store.py     # FAISS 向量库
+│   └── rag_service.py      # RAG 检索总结服务
+├── model/factory.py        # 模型工厂（通义千问）
+├── config/                 # YAML 配置（模型/索引/提示词/数据路径）
+├── prompts/                # 提示词（主提示词/RAG/行程单）
+├── data/
+│   ├── *旅游攻略.txt        # 8 个浙江城市攻略知识库
+│   └── external/           # 景点/酒店外部数据（CSV）
+├── faiss_index/            # FAISS 索引（已构建）
+├── utils/                  # 配置/文件/日志/路径/提示词加载工具
+├── logs/                   # 按天运行日志
+└── samples/                # 示例输出
+```
+
+## 快速开始
+
+1. 确认 `.env` 中已配置 `DASHSCOPE_API_KEY`（阿里云百炼，用于通义千问与向量模型）；
+2. 安装依赖（项目使用 uv 管理，`D:\my_project` 根目录下）：
+
+   ```powershell
+   cd D:\my_project
+   uv sync
+   ```
+
+3. 启动应用：
+
+   ```powershell
+   cd D:\my_project\AI旅游助手
+   & D:\my_project\.venv\Scripts\python.exe -m streamlit run app.py
+   ```
+
+4. 浏览器打开 Streamlit 页面，直接在输入框描述需求（如"帮我规划杭州3日游"）即可体验。
+
+## 支持的城市
+
+杭州、宁波、温州、绍兴、嘉兴、湖州、金华、舟山（可在 `agent_tools.py` 的 `cities` 中扩展）。
+
+## 自定义知识库
+
+1. 将攻略文档（txt/pdf）放入 `data/`，格式参考现有 `*旅游攻略.txt`（建议用【章节】标题分节，便于分片检索）；
+2. 重建/增量更新索引（自动 MD5 去重，只处理新增文档）：
+
+   ```powershell
+   & D:\my_project\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0,'.'); from rag.vector_store import VectorStoreService; VectorStoreService().load_document()"
+   ```
+
+3. 更新 `data/external/attractions.csv`、`hotels.csv` 可扩展景点/酒店数据。
+
+## 注意事项
+
+- **外部服务**：当前月份取自系统真实日期；未接入实时天气 API（如需可接入高德/和风天气等 API）；出发城市以用户输入为准；
+- **模型费用**：每次问答都会调用通义千问，注意 API 调用成本；
+- **知识库内容**：当前攻略为示例生成内容，建议替换为更权威、更详实的公开资料（注意版权）；
+- 本项目的 Agent 编排、中间件、RAG 架构思路可横向复用到其他垂直领域（客服、工单、报告生成等）。
+

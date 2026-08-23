@@ -1,0 +1,2 @@
+attractions_data_path: data/external/attractions.csv
+hotels_data_path: data/external/hotels.csv
