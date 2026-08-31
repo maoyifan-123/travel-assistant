@@ -16,6 +16,7 @@ def get_logger(
         file_level: int = logging.DEBUG,
         log_file = None,
 ) -> logging.Logger:
+    # 创建同时输出到控制台与按天滚动日志文件的 logger，避免重复添加 handler
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
 

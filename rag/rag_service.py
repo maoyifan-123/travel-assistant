@@ -10,6 +10,7 @@ from langchain_core.documents import Document
 
 
 def print_prompt(prompt):
+    # 调试辅助：打印提示词内容并原样返回
     print("="*20)
     print(prompt.to_string())
     print("="*20)
@@ -18,6 +19,7 @@ def print_prompt(prompt):
 
 class TravelRagService(object):
     def __init__(self):
+        # 初始化：加载向量检索器、RAG 提示词模板与对话模型，并组装 LCEL 链
         self.vector_store = VectorStoreService()
         self.retriever = self.vector_store.get_retriever()
         self.prompt_text = load_rag_prompts()
@@ -26,13 +28,16 @@ class TravelRagService(object):
         self.chain = self._init_chain()
 
     def _init_chain(self):
+        # 用 LCEL 管道串联：提示词 → 模型 → 字符串输出解析器
         chain = self.promot_template | print_prompt | self.model | StrOutputParser()
         return chain
 
     def retriever_docs(self, query: str) -> list[Document]:
+        # 调用向量检索器，返回与 query 最相关的 top-k 文档
         return self.retriever.invoke(query)
 
     def search_attraction(self, query: str) -> str:
+        # RAG 主流程：检索文档 → 拼装参考资料上下文 → 交给模型总结回答
         context_docs = self.retriever_docs(query)
         context = ""
         counter = 0

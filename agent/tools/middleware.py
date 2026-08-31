@@ -19,6 +19,7 @@ def monitor_tool(
     request: ToolCallRequest,
     handler: Callable[[ToolCallRequest], ToolMessage | Command],
 ) -> ToolMessage | Command:
+    # 包装每次工具调用：记录日志；当工具是 fill_context_for_itinerary 时置位行程场景上下文
     logger.info(f"[tool monitor]执行工具：{request.tool_call['name']}")
     logger.info(f"[tool monitor]传入参数：{request.tool_call['args']}")
 
@@ -38,6 +39,7 @@ def log_before_model(
     state: AgentState,
     runtime: Runtime,
 ):
+    # 每次调用模型前记录消息条数与最后一条消息内容，便于调试
     logger.info(f"[log_before_model]即将调用模型，带有{len(state['messages'])}条消息")
     logger.debug(f"[log_before_model]{type(state['messages'][-1]).__name__} | {state['messages'][-1].content.strip()}")
 
@@ -46,6 +48,7 @@ def log_before_model(
 
 @dynamic_prompt  # 每次在生成提示词之前调用此函数
 def itinerary_prompt_switch(request: ModelRequest):
+    # 根据运行时上下文是否已进入行程场景，动态返回行程单提示词或主提示词
     is_itinerary = request.runtime.context.get("itinerary", False)
     if is_itinerary:
         return load_itinerary_prompts()

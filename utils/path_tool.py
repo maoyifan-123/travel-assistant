@@ -13,5 +13,6 @@ def get_project_root() -> str:
     return project_root
 
 def get_abs_path(relative_path: str) -> str:
+    # 将相对路径拼接为工程根目录下的绝对路径
     project_root = get_project_root()
     return os.path.join(project_root, relative_path)

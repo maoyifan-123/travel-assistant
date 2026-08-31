@@ -12,6 +12,7 @@ from agent.tools.middleware import monitor_tool, log_before_model, itinerary_pro
 
 class ReactAgent:
     def __init__(self):
+        # 初始化 Agent：绑定对话模型、系统提示词、5 个业务工具与 3 个中间件
         self.agent = create_agent(
             model=chat_model,
             system_prompt=load_system_prompts(),

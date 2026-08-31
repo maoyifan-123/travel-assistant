@@ -4,6 +4,7 @@ from langchain_core.documents import Document
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 
 def get_file_md5_hex(filepath: str):
+    # 分块计算文件 MD5，用于知识库增量去重
     if not os.path.exists(filepath):
         logger.error(f"[md5计算]文件{filepath}不存在")
         return
@@ -25,6 +26,7 @@ def get_file_md5_hex(filepath: str):
         return None
 
 def listdir_with_allowed_type(path: str, allowed_types: tuple[str]):
+    # 列出目录下指定后缀的文件，返回完整路径
     files = []
     if not os.path.isdir(path):
         logger.error(f"[listdir_with_allowed]{path}不是文件夹")
@@ -37,7 +39,9 @@ def listdir_with_allowed_type(path: str, allowed_types: tuple[str]):
     return tuple(files)
 
 def pdf_loader(filepath: str, passwd=None) -> list[Document]:
+    # 用 PyPDFLoader 加载 PDF 文档
     return PyPDFLoader(filepath, passwd).load()
 
 def txt_loader(filepath: str) -> list[Document]:
+    # 用 TextLoader 加载纯文本文档
     return TextLoader(filepath, encoding="utf-8").load()

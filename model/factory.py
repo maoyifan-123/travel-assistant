@@ -10,15 +10,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 class BaseModelFactory(ABC):
+    # 模型工厂抽象基类，定义统一的模型生成接口
     @abstractmethod
     def generator(self) -> Optional[Embeddings | BaseChatModel]:
         pass
 
 class ChatModelFactory(BaseModelFactory):
+    # 对话模型工厂：生成通义千问聊天模型
     def generator(self) -> Optional[Embeddings | BaseChatModel]:
         return ChatTongyi(model=rag_conf["chat_model_name"])
 
 class EmbeddingsFactory(BaseModelFactory):
+    # 向量模型工厂：生成 DashScope 文本嵌入模型
     def generator(self) -> Optional[Embeddings | BaseChatModel]:
         return DashScopeEmbeddings(model=rag_conf["embedding_model_name"])
 

@@ -4,6 +4,7 @@ from utils.logger_handler import logger
 
 
 def load_system_prompts():
+    # 加载主系统提示词（通用问答 + 行程规划的 ReAct 思考准则）
     try:
         system_prompt_path = get_abs_path(prompts_conf["main_prompt_path"])
     except KeyError as e:
@@ -18,6 +19,7 @@ def load_system_prompts():
 
 
 def load_rag_prompts():
+    # 加载 RAG 总结提示词（约束模型基于参考资料回答）
     try:
         rag_prompt_path = get_abs_path(prompts_conf["rag_summarize_prompt_path"])
     except KeyError as e:
@@ -32,6 +34,7 @@ def load_rag_prompts():
 
 
 def load_itinerary_prompts():
+    # 加载行程单生成提示词（规定行程单的 Markdown 结构）
     try:
         itinerary_prompt_path = get_abs_path(prompts_conf["itinerary_prompt_path"])
     except KeyError as e:
