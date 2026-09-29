@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-09-24T00:00:11+08:00",
+  "sample_size": 20,
+  "k": 3,
+  "metric_definition": "Evidence Hit@k：前 k 个检索片段中包含预期来源文档，且至少命中 min_term_matches 个标注证据词。该指标衡量检索证据命中率，不等同于最终回答准确率。",
+  "metrics": {
+    "evidence_hits": 19,
+    "evidence_hit_rate_at_k": 0.95,
+    "source_hits": 20,
+    "source_hit_rate_at_k": 1.0,
+    "mrr_at_k": 0.9,
+    "average_best_term_ratio": 0.975
+  },
+  "by_category": {
+    "交通": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "景点": {
+      "total": 5,
+      "evidence_hits": 5,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "景点与体验": {
+      "total": 2,
+      "evidence_hits": 2,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "景点与季节": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "景点与门票": {
+      "total": 1,
+      "evidence_hits": 0,
+      "evidence_hit_rate_at_k": 0.0
+    },
+    "最佳季节": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "注意事项": {
+      "total": 2,
+      "evidence_hits": 2,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "美食": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "行程与景点": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "门票": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "门票与景点": {
+      "total": 2,
+      "evidence_hits": 2,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "门票与游览时间": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    },
+    "预约与门票": {
+      "total": 1,
+      "evidence_hits": 1,
+      "evidence_hit_rate_at_k": 1.0
+    }
+  },
+  "failed_case_ids": [
+    "qa_018"
+  ],
+  "elapsed_seconds": 4.79
+}
